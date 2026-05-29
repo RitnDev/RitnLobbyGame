@@ -22,7 +22,7 @@ function RitnLobbySurface:createRequest(applicant)
     
     if not self.data[self.name].requests[applicant] then 
         log('> '..self.object_name..':createRequest('..applicant..') -> for : '..self.name)
-        local rPlayer = RitnCorePlayer(game.players[applicant])
+        local rPlayer = RitnCorePlayer(game.get_player(applicant))
 
         self.data[self.name].requests[applicant] = self.data_request
         self.data[self.name].requests[applicant].name = applicant
@@ -37,7 +37,7 @@ function RitnLobbySurface:createRequest(applicant)
         self:update()
 
         -- créer la fenetre "gui_request" à l'utilisateur ciblé
-        local event = {player_index = game.players[self.data[self.name].origine].index}
+        local event = {player_index = game.get_player(self.data[self.name].origine).index}
         remote.call("RitnLobbyGame", "gui_action_request", "open", event, applicant)
     end
 
@@ -61,7 +61,7 @@ function RitnLobbySurface:acceptRequest(request_name)
             
             if not options.requests[request_name] then 
                 -- une requete a déjà été accepté ailleurs
-                game.players[self.data[self.name].origine].print({"msg.timeout-request"})
+                game.get_player(self.data[self.name].origine).print({"msg.timeout-request"})
                 -- suppression de la request
                 self.data[self.name].requests[request_name] = nil
             else
@@ -71,7 +71,7 @@ function RitnLobbySurface:acceptRequest(request_name)
                     table.insert(self.data[self.name].subscribers, request_name)
 
                     -- Enregistrement de la surface d'origine 
-                    local rPlayer = RitnCorePlayer(game.players[request_name])                   
+                    local rPlayer = RitnCorePlayer(game.get_player(request_name))                   
                     rPlayer:setOrigine(self.name)
 
                     -- Teleportation sur la surface du personnage.
@@ -115,7 +115,7 @@ function RitnLobbySurface:rejectRequest(request_name)
             
             if not options.requests[request_name] then 
                 -- une requete a déjà été accepté ailleurs
-                game.players[self.data[self.name].origine].print({"msg.timeout-request"})
+                game.get_player(self.data[self.name].origine).print({"msg.timeout-request"})
                 -- suppression de la request
                 self.data[self.name].requests[request_name] = nil
             else
@@ -126,8 +126,8 @@ function RitnLobbySurface:rejectRequest(request_name)
                     self.data[self.name].requests[request_name] = nil
                     options.requests[request_name] = nil
                     -- envoie un message comme quoi la demande a été refusé !
-                    if game.players[request_name].valid and game.players[request_name].connected then
-                        game.players[request_name].print({"msg.reject-request", self.name})
+                    if game.get_player(request_name).valid and game.get_player(request_name).connected then
+                        game.get_player(request_name).print({"msg.reject-request", self.name})
                     end
                 end 
 
@@ -162,7 +162,7 @@ function RitnLobbySurface:rejectAllRequest(request_name)
             
             if not options.requests[request_name] then 
                 -- une requete a déjà été accepté ailleurs
-                game.players[self.data[self.name].origine].print({"msg.timeout-request"})
+                game.get_player(self.data[self.name].origine).print({"msg.timeout-request"})
                 -- suppression de la request
                 self.data[self.name].requests[request_name] = nil
             else
@@ -175,8 +175,8 @@ function RitnLobbySurface:rejectAllRequest(request_name)
                     self.data[self.name].requests[request_name].reject_all=true
                     options.requests[request_name] = nil
                     -- envoie un message comme quoi la demande a été refusé !
-                    if game.players[request_name].valid and game.players[request_name].connected then
-                        game.players[request_name].print({"msg.reject-request", self.name})
+                    if game.get_player(request_name).valid and game.get_player(request_name).connected then
+                        game.get_player(request_name).print({"msg.reject-request", self.name})
                     end
                 end 
 
@@ -204,7 +204,7 @@ function RitnLobbySurface:clean()
     local players = remote.call("RitnCoreGame", "get_players")
     for index, player in pairs(players) do 
 
-        local rPlayer = RitnCorePlayer(game.players[player.name])
+        local rPlayer = RitnCorePlayer(game.get_player(player.name))
         -- Si un joueur en ligne est sur la surface à supprimé on annule
         if rPlayer.data[rPlayer.index].surface == self.name and rPlayer:isOnline() then
             return false
@@ -228,7 +228,7 @@ function RitnLobbySurface:clean()
     end
     -- Ici on est sûr de supprimer la surface
     for _,index in pairs(players_index) do 
-        local rPlayer = RitnCorePlayer(game.players[index])
+        local rPlayer = RitnCorePlayer(game.get_player(index))
         -- reset de l'origine
         rPlayer:setOrigine("")         
         rPlayer:teleportLobby()
@@ -249,7 +249,7 @@ function RitnLobbySurface:exclude(player_name)
     if self.data[self.name] == nil then return error(self.name .. " not init !") end 
 
     -- On récupère le RitnCorePlayer pour le tp sur son lobby après le traitement sur la surface
-    local rPlayer = RitnCorePlayer(game.players[player_name])
+    local rPlayer = RitnCorePlayer(game.get_player(player_name))
     if rPlayer == nil then return end
     -- On supprime le joueur de la liste des subscribers de la surface
     local subscribers = self.data[self.name].subscribers

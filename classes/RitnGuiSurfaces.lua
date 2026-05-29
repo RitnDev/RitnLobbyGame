@@ -88,7 +88,7 @@ function RitnLobbyGuiSurface:create(action_surface)
             if surface.name ~= nil then
                 if surface.map_used == false and surface.exception == false then
                     if surface.name ~= self.name then
-                        if game.players[surface.name] ~= nil then -- nauvis ou les lobby
+                        if game.get_player(surface.name) ~= nil then -- nauvis ou les lobby
                             local clean_map = true
                             for index,_ in pairs(players) do 
                                 if (players[index].surface == surface.name 
@@ -194,7 +194,7 @@ end
 
 -- Action de suppression d'une surface d'un autre joueur dans la liste du menu
 function RitnLobbyGuiSurface:clean(surface_name)
-    local rSurface = RitnLobbySurface(game.surfaces[surface_name])
+    local rSurface = RitnLobbySurface(game.get_surface(surface_name))
     local result = false
     if (util.type(rSurface) == "RitnLibSurface") then 
         result = rSurface:clean()

@@ -94,17 +94,17 @@ local lobby_interface = {
     --requests manager
     ["request.accept"] = function(player_name, applicant)
         log('> intefaces -> request.accept')
-        RitnLobbySurface(game.surfaces[player_name]):acceptRequest(applicant)
+        RitnLobbySurface(game.get_surface(player_name)):acceptRequest(applicant)
         log('> intefaces -> request.accept : ok !')
     end,
     ["request.reject"] = function()
         log('> intefaces -> request.reject')
-        RitnLobbySurface(game.surfaces[player_name]):rejectRequest(applicant)
+        RitnLobbySurface(game.get_surface(player_name)):rejectRequest(applicant)
         log('> intefaces -> request.reject : ok !')
     end,
     ["request.rejectAll"] = function()
         log('> intefaces -> request.rejectAll')
-        RitnLobbySurface(game.surfaces[player_name]):rejectAllRequest(applicant)
+        RitnLobbySurface(game.get_surface(player_name)):rejectAllRequest(applicant)
         log('> intefaces -> request.rejectAll : ok !')
     end,
     --disable modules

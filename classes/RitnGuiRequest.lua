@@ -128,7 +128,7 @@ end
 -- Bouton accept
 function RitnLobbyGuiRequest:action_accept()
     log('> '..self.object_name..':action_accept()')
-    RitnLobbySurface(game.surfaces[self.name]):acceptRequest(self.request_name)
+    RitnLobbySurface(game.get_surface(self.name)):acceptRequest(self.request_name)
     self:action_close()
     return self
 end
@@ -137,7 +137,7 @@ end
 -- Bouton reject
 function RitnLobbyGuiRequest:button_reject()
     log('> '..self.object_name..':button_reject()')
-    RitnLobbySurface(game.surfaces[self.name]):rejectRequest(self.request_name)
+    RitnLobbySurface(game.get_surface(self.name)):rejectRequest(self.request_name)
     self:action_close()
     return self
 end
@@ -145,7 +145,7 @@ end
 -- Bouton rejeter toute nouvelle demande
 function RitnLobbyGuiRequest:action_rejectAll()
     log('> '..self.object_name..':action_rejectAll()')
-    RitnLobbySurface(game.surfaces[self.name]):rejectAllRequest(self.request_name)
+    RitnLobbySurface(game.get_surface(self.name)):rejectAllRequest(self.request_name)
     self:action_close()
     return self
 end

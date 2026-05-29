@@ -15,7 +15,7 @@ local function restart() --LuaPlayer
     local tab_player = {}
 
     if storage.teleport.surfaces[surface] then
-        if game.surfaces[surface] then 
+        if game.get_surface(surface) then 
             local result = false 
             for _,player in pairs(game.players) do 
                 if player.surface.name == surface then 
@@ -39,9 +39,9 @@ local function restart() --LuaPlayer
                 storage.teleport.players[player] = nil
 
                 -- modif 1.8.3
-                game.players[player].teleport({i-1,i-1}, "nauvis")
-                if game.players[player].character then 
-                    game.players[player].character.active = false
+                game.get_player(player).teleport({i-1,i-1}, "nauvis")
+                if game.get_player(player).character then 
+                    game.get_player(player).character.active = false
                 end
                 table.insert(tab_player, player)
             end
@@ -56,8 +56,8 @@ local function restart() --LuaPlayer
 
         for i = 1, #tab_player do 
             local player = tab_player[i]
-            game.players[player].teleport({0,0}, "lobby~" .. player)
-            game.players[player].clear_items_inside()
+            game.get_player(player).teleport({0,0}, "lobby~" .. player)
+            game.get_player(player).clear_items_inside()
         end
     end ]]
     
@@ -66,8 +66,8 @@ end
 
 local function add_exception(player_name)
     local result = false
-    if not game.players[player_name] then return result end
-    if not game.surfaces[player_name] then return result end
+    if not game.get_player(player_name) then return result end
+    if not game.get_surface(player_name) then return result end
     if not storage.teleport.surfaces[player_name] then return result end
     if storage.teleport.surfaces[player_name].exception == true then return result end
     storage.teleport.surfaces[player_name].exception = true
@@ -77,9 +77,9 @@ end
 
 local function remove_exception(player_name)
     local result = false
-    if not game.players[player_name] then return result end
-    if game.players[player_name].admin == true then return result end
-    if not game.surfaces[player_name] then return result end
+    if not game.get_player(player_name) then return result end
+    if game.get_player(player_name).admin == true then return result end
+    if not game.get_surface(player_name) then return result end
     if not storage.teleport.surfaces[player_name] then return result end
     if storage.teleport.surfaces[player_name].exception == false then return result end
     storage.teleport.surfaces[player_name].exception = false

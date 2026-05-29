@@ -158,7 +158,7 @@ function RitnLobbyGuiLobby:action_request()
     local surface = self:getElement("list").get_item(index)
     log('> '..self.object_name..':action_request() : '..self.name..' -> ' .. surface)
     
-    RitnLobbySurface(game.surfaces[surface]):createRequest(self.name)
+    RitnLobbySurface(game.get_surface(surface)):createRequest(self.name)
 
     return self
 end
