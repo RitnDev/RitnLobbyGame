@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.1.6
+Date: 13.09.2026
+  Changes:
+    - Passage en Factorio 2.1.
+  Info:
+    - Compatibilité 2.1 vérifiée contre l'API 2.1.17 et le changelog officiel du jeu :
+      aucune modification de code nécessaire. Les téléports passent tous par
+      RitnCorePlayer:teleport(), qui gère déjà la sortie de vue distante depuis
+      RitnCoreGame 0.6.12.
+---------------------------------------------------------------------------------------------------
 Version: 1.1.5
 Date: 09.06.2026
   Adds:
