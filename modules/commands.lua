@@ -111,16 +111,15 @@ commands.add_command("quit", "/quit",
         if e.player_index then
             local LuaPlayer = game.get_player(e.player_index)
             if util.type(LuaPlayer) == "LuaPlayer" then
-                local players = remote.call("RitnCoreGame", "get_players")
-
-                if players[e.player_index] then 
-                    local surface = players[e.player_index].origine
-                    -- on vérifie qu'il soit bien sur sa s
-                    if players[e.player_index].surface == surface then 
-                        RitnCorePlayer(LuaPlayer):teleportLobby():setOrigine(string.TOKEN_EMPTY_STRING)
-                    end
+                local rPlayer = RitnCorePlayer(LuaPlayer)
+                -- Seul un invité peut quitter de son plein gré vers le lobby :
+                --  - isOrigine() : il est bien sur sa surface d'appartenance
+                --  - not isOwner() : mais il n'en est pas le propriétaire
+                -- Au lobby ou sur sa propre map d'origine, ces tests renvoient false -> on ne fait rien.
+                if rPlayer:isOrigine() and not rPlayer:isOwner() then
+                    rPlayer:teleportLobby():setOrigine(string.TOKEN_EMPTY_STRING)
                 end
-            end 
+            end
         end
     end
 )

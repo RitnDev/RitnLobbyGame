@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.1.7
+Date: 12.12.2026
+  Bugfixes:
+    - Commande /quit : seul un joueur invité peut désormais quitter une carte vers le
+      lobby. Le propriétaire d'une carte ne quitte plus la sienne. Test réécrit via les
+      méthodes RitnCorePlayer:isOrigine() et :isOwner() au lieu de l'accès brut à la data.
+      Aucun effet au lobby ou sur sa propre map d'origine, comme prévu.
+---------------------------------------------------------------------------------------------------
 Version: 1.1.6
 Date: 13.09.2026
   Changes:
